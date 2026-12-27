@@ -1,39 +1,42 @@
-# 盘外电场能否维持另一种平衡态？二维单分量等离子体的变分原理
+# Can an exterior electric field sustain a different equilibrium? A variational principle for the two-dimensional one-component plasma
 
-**摘要**　固定任意有限观察盘外的电荷和盘内粒子数，若盘内服从相应的对数 Gibbs 分布，整个无限平面上的平稳过程是否必然使自由能极小？本文给出一个适用于各固定正逆温的证明，供独立复核。将远处电荷产生的均匀场与盘内偶极矩单独配对，借助平稳分部积分确定其期望。再对盘半径作高斯加权平均，利用两个实空间核的非负性，选出一列相对于同点数中性盘的单位面积相对熵趋零的半径。标记经验场的大偏差原理由此确定自由能极小性。证明不预设二点衰减、超均匀性、遍历性或过程来自某一有限容器。
+[English PDF](proof.pdf) · [中文全文](zh.md)
 
-这条结论与 Boursier–Leblé 的极小态唯一定理合用，给出 $`0<\beta\le2`$ 的平稳单位强度 DLR 唯一性。一般低温下极小态能否有多个仍待解决。
+**Abstract.** Suppose that in every fixed disk the conditional distribution of the particles, given the exterior configuration and the interior count, is the corresponding logarithmic Gibbs distribution. Must a stationary process on the whole plane then minimize the free energy? We give a proof for each fixed positive inverse temperature. We isolate the coupling of the uniform field from distant charges to the dipole moment of the disk and compute its expectation by stationary integration by parts. A Gaussian average over radii, together with the nonnegativity of two kernels in real space, yields a sequence of disks on which the relative entropy per unit area with respect to a neutral disk with the same count tends to zero. The large deviation principle for the tagged empirical field then gives free energy minimization. The argument requires no assumption of two-point decay, hyperuniformity, ergodicity or convergence from a specified finite container.
 
-## 1　物理问题、截断约定与结果
+Combined with the uniqueness theorem of Boursier and Leblé for minimizers, this proves uniqueness of the stationary unit-intensity DLR state for $`0<\beta\le2`$. The possibility of multiple minimizers at low temperatures remains open in general.
 
-最低朗道能级 $`\nu=1/3`$ 的平面 Laughlin 位置概率正比于
+## 1. Physical question, cutoff convention and results
+
+In the lowest Landau level at $`\nu=1/3`$, the planar Laughlin position distribution is proportional to
 
 ```math
  \prod_{i<j}|z_i-z_j|^6\,
  \exp\!\left(-\sum_i |z_i|^2/(2\ell_B^2)\right)\prod_i d^2z_i .
 ```
 
-把位置按平均密度 $`1/(6\pi\ell_B^2)`$ 缩放为单位强度，得到逆温六的二维单分量等离子体，均匀负背景抵消平均正电荷。即使有限圆盘的中心已经有唯一极限，仍可问另一种边界准备能否维持不同的平稳局部平衡。困难在于任意远处电荷产生的电场会改变局部相对权，而局部计数二阶矩本身并不能控制这一电场的方差。
+Rescaling positions from the mean density $`1/(6\pi\ell_B^2)`$ to unit intensity gives the two-dimensional one-component plasma at inverse temperature six. A uniform negative background cancels the mean positive charge. Even if the process at the center of a finite disk has a unique limit, could a different boundary preparation sustain another stationary local equilibrium? The difficulty is that the electric field of arbitrarily distant charges affects local relative weights, and second moments of local counts alone do not control its variance.
 
-设 $`X`$ 是平面上局部有限的随机点测度，$`P`$ 是其平移不变的概率律，$`\mathbb E X=dx`$，$`Z=X-dx`$，$`g(x)=-\log|x|`$。在有界区域 $`\Lambda`$ 内写
+Let $`X`$ be a locally finite random point measure on the plane with translation-invariant law $`P`$. Write $`\mathbb E X=dx`$, $`Z=X-dx`$ and $`g(x)=-\log|x|`$. In a bounded region $`\Lambda`$, put
 
 ```math
  F(X_\Lambda,b)=\tfrac12\iint' g(x-y)\,d(X_\Lambda-b)(x)d(X_\Lambda-b)(y).
  \tag{1}
 ```
 
-撇号只扣粒子自点。实际背景为 $`1_\Lambda dx`$。DLR 指 Dobrushin–Lanford–Ruelle 条件方程。给定外部和点数 $`n=X(\Lambda)`$ 后，以 $`\Lambda`$ 内独立均匀放置 $`n`$ 个标号点的概率为参照，条件密度正比于
+The prime removes only the self-interactions of the particles. The actual background is $`1_\Lambda dx`$. The Dobrushin–Lanford–Ruelle (DLR) equations specify the conditional law given the exterior and the count $`n=X(\Lambda)`$. Relative to the law of independent uniform positions in $`\Lambda`$ for $`n`$ labeled particles, the conditional density is proportional to
 
 ```math
- \exp[-\beta\{F(X',1_\Lambda dx)+M_\Lambda(X',X)\}],\quad
- M_\Lambda=\lim_{M\to\infty}\int_{\Lambda\times\Lambda^c}
+\begin{gathered}
+\exp[-\beta\{F(X',1_\Lambda dx)+M_\Lambda(X',X)\}],\\[3pt]
+M_\Lambda=\lim_{M\to\infty}\int_{\Lambda\times\Lambda^c}
  g(x-y)\theta_M(y)\,d(X'-X_\Lambda)(x)dZ(y).
- \tag{2}
+\end{gathered}\tag{2}
 ```
 
-采用 [Leblé，2410.04958，定理 0、(1.7)–(1.8)、(DLR)](https://arxiv.org/pdf/2410.04958#page=3) 的正则系综约定。$`M=2^p`$，$`\theta_M=\sum_{j=0}^p\chi_j`$ 取同一固定原点的光滑二进分片，$`B_M`$ 内为一，$`B_{2M}`$ 外为零，$`0\le\theta_M\le1`$，$`j=1,2,3`$ 阶导数为 $`O(M^{-j})`$，见[原文 §2.1](https://arxiv.org/pdf/2410.04958#page=9)。无需径向分片。对每个固定有界区域，移动能须对 $`P`$ 几乎处处构型和二项参照律几乎处处的同点数重排存在有限实值。原文定理 0 对有限盘极限证明了每一同点数重排的存在性。对本文极小性方向，只需所有固定圆盘的条件律。另加可按盘任意选择的均匀外电场将改变定义。
+We use the canonical convention of [Leblé, 2410.04958, Theorem 0, (1.7)–(1.8) and (DLR)](https://arxiv.org/pdf/2410.04958#page=3). For $`M=2^p`$, construct $`\theta_M=\sum_{j=0}^p\chi_j`$ from a smooth dyadic partition about a single fixed origin. The cutoff equals one on $`B_M`$, vanishes outside $`B_{2M}`$, satisfies $`0\le\theta_M\le1`$ and has derivatives of orders $`j=1,2,3`$ bounded by $`O(M^{-j})`$. See [§2.1 of that work](https://arxiv.org/pdf/2410.04958#page=9). The partition need not be radial. For each fixed bounded region, the move energy must exist as a finite real number for $`P`$-almost every configuration and almost every rearrangement of the same number of particles under the binomial reference law. Theorem 0 of that work establishes existence for every such rearrangement for limits of finite disks. For the implication to minimization proved here, it suffices to impose the conditional law in every fixed disk. Allowing a separate, freely chosen uniform exterior field for each disk would change the definition.
 
-**定理。** 固定 $`\beta>0`$。设 $`P`$ 平稳、单位强度，且在上述约定下满足 (2)。则 $`P`$ 极小化平稳单位强度类上的
+**Theorem.** Fix $`\beta>0`$. Suppose that $`P`$ is stationary with unit intensity and satisfies (2) under the above convention. Then $`P`$ minimizes the following functional over stationary processes of unit intensity
 
 ```math
  \mathcal F_\beta(P)=\operatorname{ent}(P\mid\Pi^1)
@@ -41,7 +44,7 @@
  \tag{3}
 ```
 
-$`\operatorname{ent}`$ 是相对于单位 Poisson 过程的比熵，$`\widetilde{\mathbb W}`$ 是 [Leblé–Serfaty（LS），1502.02970，(1.8)、§2.7.4](https://arxiv.org/pdf/1502.02970#page=18) 的重整化电能。此处的 $`1/2`$ 与 (1) 一致。记 $`B=B_R`$、$`A=\pi R^2`$，用 $`G_{R,n}`$ 表示同盘内**背景密度为 $`n/A`$** 的中性正则系综，$`Q_R=\sum_n P\{X(B)=n\}G_{R,n}`$。则还有
+Here $`\operatorname{ent}`$ is the specific entropy relative to the unit Poisson process and $`\widetilde{\mathbb W}`$ is the renormalized electric energy of [Leblé and Serfaty (LS), 1502.02970, (1.8) and §2.7.4](https://arxiv.org/pdf/1502.02970#page=18). The factor $`1/2`$ agrees with (1). Write $`B=B_R`$ and $`A=\pi R^2`$. Let $`G_{R,n}`$ denote the neutral canonical ensemble in this disk **with background density $`n/A`$**, and set $`Q_R=\sum_n P\{X(B)=n\}G_{R,n}`$. We also have
 
 ```math
  \lim_{R\to\infty}\frac{\operatorname{Ent}(P_B\mid Q_R)}{R^2}
@@ -49,27 +52,27 @@ $`\operatorname{ent}`$ 是相对于单位 Poisson 过程的比熵，$`\widetilde
  \tag{4}
 ```
 
-先证明沿一列半径熵密度趋零，再证明极小性，最后用极小态的谱性质推得 (4)。由此既可检验低频电荷涨落，也明确了条件平衡和整体相选择之间尚差的极小态唯一性问题。
+We first prove the vanishing of the entropy density along a sequence of radii, then establish minimization, and finally deduce (4) from spectral properties of minimizers. This gives a test of charge fluctuations at low frequencies and identifies the remaining question for global phase selection from conditional equilibrium, namely uniqueness of the minimizer.
 
-**与已有证明的分界。** [Boursier–Leblé（BL），2611.17174，命题 1.1、定义 2.3](https://arxiv.org/pdf/2611.17174#page=12) 对良好 DLR 态给出变分原理，含对数加权的截断二点函数绝对可积条件 (G3)。Damböck 的 U1–U3〔1〕和极小性补证〔2〕处理给定软盘或硬盘的体内子列极限，用有限模型给出的强低频界控制远场。本文沿用文献〔1〕第 2 节的跨界核，结合第 5 节的中性盘比较，另证任意平稳解所需的可积性与带符号的尺度平均。文献〔3〕在略高于二的温区讨论良好 DLR 态的唯一性。
+**Relation to earlier proofs.** [Boursier and Leblé (BL), 2611.17174, Proposition 1.1 and Definition 2.3](https://arxiv.org/pdf/2611.17174#page=12) prove a variational principle for good DLR states, with a condition (G3) of absolute integrability of the truncated two-point function against a logarithmic weight. Damböck's arguments U1–U3 [1] and his additional proof of minimization [2] address subsequential bulk limits of prescribed soft or hard disks. They control the far field using strong low-frequency bounds from the finite model. We use the kernel across the boundary from §2 of [1] together with the neutral-disk comparison in §5 below. We prove separately the integrability and signed scale-average estimates needed for an arbitrary stationary solution. Reference [3] studies uniqueness of good DLR states in a range of inverse temperatures just above two.
 
-## 2　从局部条件律到计数矩和样本强度
+## 2. From local conditional laws to count moments and sample intensity
 
-### 2.1　为什么外势是调和函数
+### 2.1. Harmonicity of the exterior potential
 
-固定 $`B=B_R`$。强度一保证圆周几乎必无点。定义
+Fix $`B=B_R`$. Unit intensity implies that almost surely there are no particles on the boundary circle. Define
 
 ```math
  h_M(x)=\int_{B^c}\theta_M(y)\log\frac{|y|}{|y-x|}\,dZ(y).
 ```
 
-在足够远处将被积函数按 $`x`$ 展至二次，余项在闭盘上一致由 $`C_R |y|^{-3}`$ 控制，对 $`X+dx`$ 几乎必然可积。其余远场项是一次、二次调和多项式。盘内有粒子时，固定新构型中除一粒外的所有位置，(2) 与 Fubini 允许这一粒在几乎处处新位置移动。扣掉收敛的余项及近场后，次数至多二的多项式列加常数逐点几乎处处收敛。选有限个满秩插值点可知各非常数系数收敛。由 $`h_M(0)=0`$ 得 $`h_M\to h`$ 在闭盘上一致，$`h`$ 在盘内调和。近场外点与闭盘有正距，连续背景的对数积分在闭盘上连续。若盘内无粒子，取含粒子的更大同心盘再扣有限环带。全空配置在排除前只对零点数重排作规定，相关能量项取零。
+For sufficiently distant charges, expand the integrand to second order in $`x`$. The remainder is bounded uniformly on the closed disk by $`C_R |y|^{-3}`$, which is almost surely integrable against $`X+dx`$ in the far field. The remaining far-field terms are harmonic polynomials of degrees one and two. If the disk contains a particle, fix all but one of the positions in the new configuration. By (2) and Fubini's theorem, the remaining particle can move to almost every new position. After subtraction of the convergent remainder and the near field, a sequence of polynomials of degree at most two, including an additive constant, converges pointwise almost everywhere. Finitely many interpolation points giving a full-rank system suffice to establish convergence of every nonconstant coefficient. Since $`h_M(0)=0`$, we have $`h_M\to h`$ uniformly on the closed disk, and $`h`$ is harmonic in the open disk. Nearby exterior particles lie at positive distance from the closed disk, and the logarithmic integral of the continuous background is continuous on it. If the disk is empty, take a larger concentric disk containing a particle and subtract the contribution of the intervening bounded annulus. Until we exclude the globally empty configuration, we prescribe only the zero-count rearrangement for it and set the corresponding energy terms to zero.
 
-因此条件相对权只依赖外部与点数，旧内部位置贡献公共常数。即使 (2) 先按 Leblé 的有界测试重采样恒等式给出，将测试乘任意外部及计数的有界函数也得到同一正规条件核。
+Thus the conditional relative weights depend only on the exterior and the count. The old interior positions contribute a common constant. Even if (2) is initially stated as Leblé's resampling identity for bounded tests, multiplication of each test by any bounded function of the exterior and the count gives the same regular conditional kernel.
 
-### 2.2　排斥给出局部矩
+### 2.2. Local moments from repulsion
 
-条件于 $`B_7`$ 外部与总点数 $`N`$。当指定的 $`j`$ 粒都在 $`B_1`$ 时，分别沿独立均匀方向平移长度四。新点仍在 $`B_7`$。对条件密度取对数作角平均。外势的均值不变，与未移动粒子的对数距离平均不减。对任意同动点对，先平均其中一个角度，新对数距离的平均至少为 $`\log4`$，原距离至多二。均匀背景的损失至多 $`C_\beta j`$。Jensen 回到密度，每组平移保体积，积分后用并集界得
+Condition on the exterior of $`B_7`$ and on the total interior count $`N`$. When a specified set of $`j`$ particles all lie in $`B_1`$, translate each by a distance of four in an independent uniform direction. The new positions remain in $`B_7`$. Take the angular average of the logarithm of the conditional density. The mean exterior potential is unchanged, and the mean logarithmic distance to each unmoved particle does not decrease. For a pair of moved particles, averaging over one angle first shows that the new mean logarithmic distance is at least $`\log4`$. The old distance was at most two. The loss from the uniform background is at most $`C_\beta j`$. Jensen's inequality transfers the estimate back to the density. Each fixed set of translations preserves volume, so integration and a union bound give
 
 ```math
  P\{X(B_1)\ge j\mid X_{B_7^c},N\}
@@ -77,13 +80,13 @@ $`\operatorname{ent}`$ 是相对于单位 Poisson 过程的比熵，$`\widetilde
  \tag{5}
 ```
 
-在 $`N\le e^{aj}`$ 上取 $`0<a<\beta\log2/2`$，右侧有高斯型尾界。余下事件由 $`\mathbb E N=49\pi`$ 给指数尾，故固定窗计数有各阶矩。
+On $`N\le e^{aj}`$, choose $`0<a<\beta\log2/2`$. The right-hand side then has a Gaussian tail. The complementary event has an exponential tail by $`\mathbb E N=49\pi`$. Hence counts in fixed windows have moments of all orders.
 
-### 2.3　平移同一条件律，排除随机的背景密度
+### 2.3. Translating the same conditional law rules out a random background density
 
-按 $`\widehat f(k)=\int e^{-ik\cdot x}f(x)dx`$，写 $`\mathbb E|Z(f)|^2=\int|\widehat f|^2d\mu`$。对固定光滑紧支函数乘任意平面波，二阶矩一致有界，故 $`\sup_a\mu(B_1(a))<\infty`$。平移群的不变信息记为 $`\mathcal I`$。条件平均点测度仍平移不变，写成 $`(1+q)dx`$，$`\mathbb E q=0`$。由平移的谱投影，$`\mu(\{0\})=\mathbb E q^2`$。亦可对扩大圆盘的平均密度应用均方遍历定理，故 $`q`$ 删除任何固定有界区域后仍由外部确定。
+With the convention $`\widehat f(k)=\int e^{-ik\cdot x}f(x)dx`$, write $`\mathbb E|Z(f)|^2=\int|\widehat f|^2d\mu`$. A fixed smooth compactly supported test function multiplied by an arbitrary plane wave gives a uniformly bounded second moment, so $`\sup_a\mu(B_1(a))<\infty`$. Denote the translation-invariant sigma-algebra by $`\mathcal I`$. The conditional mean point measure remains translation invariant. Write it as $`(1+q)dx`$, where $`\mathbb E q=0`$. Spectral projection for translations gives $`\mu(\{0\})=\mathbb E q^2`$. Equivalently, apply the mean ergodic theorem to the average density on growing disks. Thus the exterior still determines $`q`$ after deletion of any fixed bounded region.
 
-在 $`X-a`$ 上取 $`B-a`$ 的条件核，换回 $`X`$。由平稳性，这是同一条件律，截断变为 $`\theta_M(y-a)`$。两外势之差除常数后为
+For $`X-a`$ take the conditional kernel in $`B-a`$ and translate back to $`X`$. By stationarity this gives the same conditional law, now with cutoff $`\theta_M(y-a)`$. Up to a constant, the difference of the two exterior potentials is
 
 ```math
  \sum_{ij}x_i a_j Z\!\left(-\frac{y_i}{|y|^2}\partial_j\theta_M(y)\right)+o_{L^1}(1)
@@ -91,54 +94,58 @@ $`\operatorname{ent}`$ 是相对于单位 Poisson 过程的比熵，$`\widetilde
  \tag{6}
 ```
 
-余项在固定盘上一致，由外环上 $`O_{R,a}(M^{-3})`$ 乘 $`O(M^2)`$ 的期望质量控制。括号内核的傅里叶变换受 $`C(1+M|k|)^{-2}`$ 控制，在非零频率趋零。其零频矩阵 $`T_M`$ 有界，取同一确定子列 $`T_M\to T`$。因 $`\nabla\cdot(y/|y|^2)=2\pi\delta_0`$，有 $`\operatorname{tr}T_M=2\pi`$。单位格质量界及谱投影给主项在 $`L^2`$ 收敛，确定了全外势差的极限。
+The remainder is uniform on the fixed disk. Its bound is $`O_{R,a}(M^{-3})`$ times the expected mass $`O(M^2)`$ in the outer annulus. The Fourier transform of the kernel inside the parentheses is bounded by $`C(1+M|k|)^{-2}`$ and tends to zero at nonzero frequencies. The matrix $`T_M`$ of its zero-frequency values is bounded. Choose one deterministic subsequence along which $`T_M\to T`$. Since $`\nabla\cdot(y/|y|^2)=2\pi\delta_0`$, we have $`\operatorname{tr}T_M=2\pi`$. The unit-cell mass bound and spectral projection yield convergence of the leading term in $`L^2`$, identifying the limit of the full difference of exterior potentials.
 
-两种极限密度之比正比于 $`\exp[-\beta q(Ta)\cdot\sum x'_i]`$。正点数时它必须对单粒子重排恒定。取两个坐标位移和可数个整数半径，得非空构型上 $`q=0`$。全空构型上 $`q=-1`$，由 $`\mathbb E q=0`$ 排除该成分。于是
+The ratio of the two limiting densities is proportional to $`\exp[-\beta q(Ta)\cdot\sum x'_i]`$. For a positive count, it must be constant under rearrangements of a single particle. Taking the two coordinate shifts and countably many integer radii gives $`q=0`$ on nonempty configurations. On the globally empty configuration $`q=-1`$, so $`\mathbb E q=0`$ rules out this component. Consequently,
 
 ```math
- \mu(\{0\})=0,\qquad X(B_R)/A\longrightarrow1\quad\text{于 }L^2 .
+ \mu(\{0\})=0,\qquad X(B_R)/A\longrightarrow1\quad\text{in }L^2 .
  \tag{7}
 ```
 
-若一开始已规定样本密度一，可省去 (6)。若约定每盘以自己的中心截断，先在严格包含小盘的移心大盘内重采样，再固定两盘之间的位置和小盘点数。大盘使用的截断原点便给同一小盘的另一表示。
+If a sample density of one is prescribed from the outset, (6) can be omitted. If each disk uses a cutoff centered on itself, first resample inside a larger disk with a shifted center that strictly contains the smaller disk. Then fix the positions between the two disks and the count in the smaller disk. The cutoff origin of the larger disk gives a second representation of the same conditional law in the smaller disk.
 
-## 3　外场与偶极矩的平均作用能
+## 3. Mean interaction energy of the exterior field and the dipole
 
-### 3.1　哪一个量先有可积性
+### 3.1. Establishing integrability
 
-记 $`Y_M=X_B(h_M)`$、$`Y=X_B(h)`$。先取盘内原背景密度一、点数 $`n`$ 的有限 Gibbs 律作参照。它旋转不变，调和均值给参照下 $`Y`$ 的均值为零。真实条件律相对于它的权为 $`e^{-\beta Y}`$，归一积分由 Jensen 至少为一。故
+Put $`Y_M=X_B(h_M)`$ and $`Y=X_B(h)`$. As a first reference take the finite Gibbs law in the disk with the original background density one and particle count $`n`$. It is rotation invariant, so the harmonic mean-value property gives zero mean for $`Y`$ under this reference. The actual conditional law has weight $`e^{-\beta Y}`$ relative to it. Jensen's inequality shows that the normalizing integral is at least one. Thus
 
 ```math
  \mathbb E(e^{\beta Y}\mid X_{B^c},n)\le1,\qquad \mathbb E Y^+<\infty .
  \tag{8}
 ```
 
-这只控制正部。不能直接将期望移进一个无限远处未绝对收敛的积分。
+This controls only the positive part. We cannot yet interchange expectation and an integral that may fail to converge absolutely at infinity.
 
-选光滑径向 $`\xi`$ 在 $`B_{2R}`$ 为零、$`B_{3R}`$ 外为一。把核和截断同时随中心 $`z`$ 平移，定义两个联合平稳场
-
-```math
- F_M(z)=\int \xi(y-z)\theta_M(y-z)\frac{y-z}{|y-z|^2}\,dZ(y),\qquad
- V(z)=\int\frac{(R^2-|x-z|^2)_+}{2}\,dZ(x).
-```
-
-$`F_M`$ 是截断外势的一次系数，$`m=\nabla V(0)=\int_B x\,dX(x)`$ 是盘内偶极矩。只有 $`z=0`$ 的场用于 (2)。以下需要
+Choose a smooth radial function $`\xi`$ that vanishes on $`B_{2R}`$ and equals one outside $`B_{3R}`$. Translating both the kernel and the cutoff with the center $`z`$, define two jointly stationary fields
 
 ```math
- Y_M=m\cdot F_M(0)+H_M,\qquad H_M\to H\text{ 于 }L^1,\quad
- F_M(0)\to F\text{ 几乎必然},\quad
- \nabla F_M(0)\to D\text{ 于 }L^2 .
- \tag{9}
+\begin{gathered}
+F_M(z)=\int \xi(y-z)\theta_M(y-z)\frac{y-z}{|y-z|^2}\,dZ(y),\\[3pt]
+V(z)=\int\frac{(R^2-|x-z|^2)_+}{2}\,dZ(x).
+\end{gathered}
 ```
 
-一次系数的几乎必然极限来自 §2.1。对其他各项作如下估计。
+Here $`F_M`$ is the linear coefficient of the truncated exterior potential, and $`m=\nabla V(0)=\int_B x\,dX(x)`$ is the dipole moment inside the disk. Only the field at $`z=0`$ enters (2). We will need the decomposition and limits
 
-1. 在任一固定有界区域，局部计数二阶矩使平稳约化二阶测度在紧集上有限。固定差 $`u=y-x`$，近重合的跨界条件 $`x\in B,x+u\notin B`$ 留下的面积至多 $`C_R|u|`$。对数奇性乘这个面积仍有界。这就充分保证近场绝对可积，无需二点密度上界。对远处三阶余项，用 $`|y|^{-3}`$ 在单位格上的可求和性及统一二阶计数矩，乘盘内点数后仍在 $`L^1`$ 收敛。
-2. 远处的二次谐波和外场梯度的主体均为 $`|y|^{-2}`$ 乘光滑零均值角函数。以光滑径向分片分壳，完整半径 $`L`$ 壳的傅里叶变换至多 $`C_R\min(L|k|,(L|k|)^{-2})`$，分别由角均值为零和两次分部积分得到。对每个非零 $`k`$ 的倍增壳和绝对收敛，总上界为 $`C_R(1+|k|)^{-2}`$。含截断及其导数的有限个末壳可非径向，各由 $`C_R(1+M|k|)^{-2}`$ 控制。由 (7) 和谱测度的单位格界，乘子在 $`L^2(\mu)`$ 收敛。二次系数乘盘内二阶空间矩后在 $`L^1`$ 收敛。此处使用 $`\theta_M`$ 至多三阶导数。
+```math
+\begin{gathered}
+Y_M=m\cdot F_M(0)+H_M,\\[3pt]
+H_M\to H\text{ in }L^1,\quad
+ F_M(0)\to F\text{ a.s.},\quad
+ \nabla F_M(0)\to D\text{ in }L^2 .
+\end{gathered}\tag{9}
+```
 
-### 3.2　对截幅后的电场作平稳分部积分
+The almost sure limit of the linear coefficient follows from §2.1. We estimate the remaining terms as follows.
 
-取 $`T_b(f)=\zeta(|f|/b)f`$，$`\zeta`$ 光滑非增，在 $`[0,1]`$ 为一，在 $`[2,\infty)`$ 为零。$`DT_b`$ 一致有界。固定 $`b,M`$，对平稳向量场 $`VT_b(F_M)`$ 的散度取期望，
+1. On any fixed bounded region the local second count moment makes the stationary reduced second moment measure finite on compact sets. For fixed displacement $`u=y-x`$ near zero, the condition $`x\in B,x+u\notin B`$ of crossing the boundary leaves an area at most $`C_R|u|`$. The logarithmic singularity times this area stays bounded. This proves absolute integrability of the near field without a bound on the two-point density. For the far-field remainder of order three, summability of $`|y|^{-3}`$ over distant unit cells and the uniform second count moment give convergence in $`L^1`$ even after multiplication by the count in the disk.
+2. Both the distant second harmonic and the principal part of the exterior field gradient are $`|y|^{-2}`$ times smooth angular functions of mean zero. Decompose into shells with a smooth radial partition. For a full shell at radius $`L`$ the Fourier transform is bounded by $`C_R\min(L|k|,(L|k|)^{-2})`$. The two bounds follow respectively from cancellation of the angular mean and two integrations by parts. At each nonzero $`k`$ the sum over dyadic shells converges absolutely with total bound $`C_R(1+|k|)^{-2}`$. The last finitely many shells containing the cutoff and its derivatives may be nonradial. Each is bounded by $`C_R(1+M|k|)^{-2}`$. By (7) and the unit-cell bound on the spectral measure, the multipliers converge in $`L^2(\mu)`$. Multiplying the quadratic coefficient by the second spatial moment inside the disk gives convergence in $`L^1`$. We use derivatives of $`\theta_M`$ only through order three.
+
+### 3.2. Stationary integration by parts for the truncated field amplitude
+
+Set $`T_b(f)=\zeta(|f|/b)f`$, where $`\zeta`$ is smooth and nonincreasing, equal to one on $`[0,1]`$ and zero on $`[2,\infty)`$. The derivative $`DT_b`$ is uniformly bounded. For fixed $`b,M`$, taking the expected divergence of the stationary vector field $`VT_b(F_M)`$ gives
 
 ```math
  \mathbb E[m\cdot T_b(F_M(0))]
@@ -146,54 +153,57 @@ $`F_M`$ 是截断外势的一次系数，$`m=\nabla V(0)=\int_B x\,dX(x)`$ 是�
  \tag{10}
 ```
 
-$`V`$ 在盘边只有弱导数，可先以紧支函数对 $`z`$ 分部积分。有限截断下所有乘积仅需局部计数二阶矩。此处不对极限电场或条件密度求导。
+At the boundary of the disk $`V`$ has only a weak derivative. One can first integrate by parts in $`z`$ against a compactly supported test function. At finite cutoff all products require only second moments of local counts. This step differentiates neither the limiting electric field nor the conditional density.
 
-先令 $`M\to\infty`$。左边由 $`2b|m|`$ 支配，右边可先把 $`\nabla F_M(0)`$ 换成 $`D`$，误差至多 $`C\|V(0)\|_2\|\nabla F_M(0)-D\|_2`$，再用 $`C|V(0)||D|`$ 支配。再令 $`b\to\infty`$。右边趋于 $`-\mathbb E[V(0)\operatorname{tr}D]`$。左边的正部由 $`(m\cdot F)^+\le Y^++|H|`$ 控制，负部绝对值单调增加，故负部也可积。最后对每个有限 $`M`$ 在 (10) 单独取恒等映射，这给出同一右端极限。因此
+First let $`M\to\infty`$. The left-hand side is dominated by $`2b|m|`$. On the right, replace $`\nabla F_M(0)`$ by $`D`$ with error at most $`C\|V(0)\|_2\|\nabla F_M(0)-D\|_2`$, then use $`C|V(0)||D|`$ as a dominating function. Next let $`b\to\infty`$. The right-hand side tends to $`-\mathbb E[V(0)\operatorname{tr}D]`$. On the left, $`(m\cdot F)^+\le Y^++|H|`$ controls the positive part and the magnitude of the negative part increases monotonically. Hence the negative part is integrable as well. Finally, for each finite $`M`$, apply (10) separately with the identity map. This gives the same limit on the right. Consequently,
 
 ```math
- \mathbb E[m\cdot F]=-\mathbb E[V(0)\operatorname{tr}D]
- =\lim_M\mathbb E[m\cdot F_M(0)],\quad
- Y\in L^1,\qquad \mathbb E Y=\lim_M\mathbb E Y_M\le0 .
- \tag{11}
+\begin{gathered}
+\mathbb E[m\cdot F]=-\mathbb E[V(0)\operatorname{tr}D]
+ =\lim_M\mathbb E[m\cdot F_M(0)],\\[3pt]
+Y\in L^1,\qquad \mathbb E Y=\lim_M\mathbb E Y_M\le0 .
+\end{gathered}\tag{11}
 ```
 
-这一步只需期望收敛，不要求 $`\sup_M\mathbb E|F_M|^2<\infty`$。这里 $`D`$ 是有限截断梯度的均方极限，无须认定为极限场的逐样本导数。
+Only the convergence of expectations is needed, without requiring $`\sup_M\mathbb E|F_M|^2<\infty`$. Here $`D`$ is the mean-square limit of the gradients at finite cutoff. No identification with a samplewise derivative of the limiting field is needed.
 
-### 3.3　低频处的截断差
+### 3.3. The cutoff error at low frequencies
 
-以 $`\Gamma`$ 表示 $`Z`$ 的约化协方差，规范为 $`\mathbb E[Z(dx)Z(dy)]=dx\,d\Gamma(y-x)`$。有限截断时由平稳性
+Let $`\Gamma`$ denote the reduced covariance measure of $`Z`$, normalized by $`\mathbb E[Z(dx)Z(dy)]=dx\,d\Gamma(y-x)`$. At finite cutoff, stationarity gives
 
 ```math
- \mathbb E Y_M=\int J_{R,M}(u)\,d\Gamma(u),\qquad
- J_{R,M}(u)=\int_{x\in B,\,x+u\notin B}\theta_M(x+u)
+\begin{gathered}
+\mathbb E Y_M=\int J_{R,M}(u)\,d\Gamma(u),\\[3pt]
+J_{R,M}(u)=\int_{x\in B,\,x+u\notin B}\theta_M(x+u)
                  \log\frac{|x+u|}{|u|}\,dx .
+\end{gathered}
 ```
 
-去掉截断记作 $`J_R`$，取 $`J_R(0)=0`$。此核连续，支撑于 $`B_{2R}`$ 的闭包。$`M>4R`$ 时核差只在 $`M-R\le|u|\le2M+R`$。在该环上对完整圆盘积分，$`\int_B\log(|x+u|/|u|)dx=0`$。因此可把 $`\theta_M(x+u)`$ 换成 $`\theta_M(x+u)-\theta_M(u)`$，得到核差的逐点界 $`C_R M^{-2}`$。三阶导数用未相减的粗界 $`C_R M^{-4}`$ 即可。于是
+Write $`J_R`$ for the kernel with no cutoff, setting $`J_R(0)=0`$. It is continuous and supported in the closure of $`B_{2R}`$. For $`M>4R`$ the kernel difference is confined to $`M-R\le|u|\le2M+R`$. On this annulus the full disk contributes $`\int_B\log(|x+u|/|u|)dx=0`$. Thus we can replace $`\theta_M(x+u)`$ by $`\theta_M(x+u)-\theta_M(u)`$, giving a pointwise bound $`C_R M^{-2}`$ on the kernel difference. For third derivatives the crude bound $`C_R M^{-4}`$ before subtraction suffices. Hence
 
 ```math
  |\widehat{J_{R,M}-J_R}(k)|\le C_R\min(1,M^{-2}|k|^{-3}) .
  \tag{12}
 ```
 
-特别要注意 $`\widehat J_{R,M}(0)=0`$，先对每个固定外点积分即得。下一节将看到 $`\widehat J_R(0)>0`$。若没有 (7)，直接丢掉截断会遗漏原子贡献。作为核验，等概率混合强度零和强度二的 Poisson 律，平均强度一，约化协方差恰为 $`\delta_0+du`$。有限截断的配对为零，直接换成 $`J_R`$ 却给出 $`\int J_R(u)du>0`$。该混合律违反 (6)–(7) 的结论，仅用于检验极限交换。
+The identity $`\widehat J_{R,M}(0)=0`$ is important. It follows by integrating first over the disk at each fixed exterior point. In the next section we will see that $`\widehat J_R(0)>0`$. Without (7), dropping the cutoff directly would miss a contribution from an atom. As a check, mix Poisson laws of intensities zero and two in equal proportions. The mean intensity is one and the reduced covariance measure is exactly $`\delta_0+du`$. The finite-cutoff pairing vanishes, yet replacing the kernel directly by $`J_R`$ gives $`\int J_R(u)du>0`$. This mixture violates the conclusion of (6)–(7) and serves only to test the interchange of limits.
 
-对连续紧支且傅里叶变换对 $`\mu`$ 绝对可积的核，平稳协方差恒等式 $`\int J\,d\Gamma=\int\widehat J\,d\mu`$ 可先用偶的光滑近似恒等卷积，再于两侧分别取极限。下节给出所需衰减。由 (7)、(11)、(12) 和单位格界，
+For continuous compactly supported kernels with Fourier transform absolutely integrable against $`\mu`$, the stationary covariance identity $`\int J\,d\Gamma=\int\widehat J\,d\mu`$ follows by convolution with a smooth even approximate identity and passage to the limit on each side. The next section supplies the required decay. By (7), (11), (12) and the unit-cell bound,
 
 ```math
  \mathbb E Y=\int\widehat J_R\,d\mu .
  \tag{13}
 ```
 
-## 4　中性背景修正使哪个核进入熵界
+## 4. How the neutralizing background changes the entropy kernel
 
-记 $`d=n-A`$，$`u_B=1_B dx/A`$，$`\ell_R(x)=(1-|x|^2/R^2)/2`$ 于盘内，$`L=X_B(\ell_R)-n/4`$。均匀概率盘的势为 $`-\log R+\ell_R`$，$`\int \ell_Rdu_B=1/4`$。用
+Write $`d=n-A`$, $`u_B=1_B dx/A`$, $`\ell_R(x)=(1-|x|^2/R^2)/2`$ inside the disk and $`L=X_B(\ell_R)-n/4`$. The potential of the uniform probability measure on the disk is $`-\log R+\ell_R`$, and $`\int \ell_Rdu_B=1/4`$. Use the decomposition
 
 ```math
  X_B-1_Bdx=(X_B-n u_B)+d u_B
 ```
 
-展开 (1)，盘内更换背景带来的位置相关项为 $`+dL`$。连续背景与自点删除无关，其余 $`d^2`$ 项只依赖点数。对给定外部及点数，真实条件律相对于 $`G_{R,n}`$ 的权为 $`e^{-\beta(Y+dL)}`$。参照律旋转不变，$`G_{R,n}(Y)=0`$。对归一因子用 Jensen，再对同点数的条件律混合用熵凸性，
+Expanding (1) shows that the position-dependent term due to the change of background inside the disk is $`+dL`$. Removing particle self-interactions does not affect the continuous background. The remaining term of order $`d^2`$ depends only on the count. Given the exterior and the count, the true conditional law relative to $`G_{R,n}`$ has weight $`e^{-\beta(Y+dL)}`$. Rotation invariance of the reference law gives $`G_{R,n}(Y)=0`$. Applying Jensen's inequality to the normalizing factor and convexity of entropy to the mixture of conditional laws at fixed count yields
 
 ```math
  0\le\mathcal H_R:=\operatorname{Ent}(P_B\mid Q_R)
@@ -201,45 +211,47 @@ $`V`$ 在盘边只有弱导数，可先以紧支函数对 $`z`$ 分部积分。�
  \tag{14}
 ```
 
-由 (13) 与 $`d=Z(1_B)`$、$`L=Z(1_B(\ell_R-1/4))`$，
+By (13) and the identities $`d=Z(1_B)`$ and $`L=Z(1_B(\ell_R-1/4))`$,
 
 ```math
- \mathbb E(Y+dL)=\int\widehat K_R\,d\mu,\qquad
- K_R(u)=J_R(u)+\int_{x\in B,\,x+u\in B}(\ell_R(x)-1/4)\,dx .
- \tag{15}
+\begin{gathered}
+\mathbb E(Y+dL)=\int\widehat K_R\,d\mu,\\[3pt]
+K_R(u)=J_R(u)+\int_{x\in B,\,x+u\in B}(\ell_R(x)-1/4)\,dx .
+\end{gathered}\tag{15}
 ```
 
-两个核在零点都为零，故自点不贡献常数。附加卷积的傅里叶变换是两个圆盘测试的乘积。对 $`S=J,K`$ 都有
+Both kernels vanish at zero, so self-interactions contribute no constant. The extra convolution has Fourier transform equal to the product of the transforms of two disk tests. For $`S=J,K`$ we have
 
 ```math
- S_R(u)=R^2S_1(u/R),\quad
- \widehat S_R(k)=R^4\widehat S_1(Rk),\qquad
- |\widehat S_1(k)|\le C(1+|k|)^{-5/2}.
- \tag{16}
+\begin{gathered}
+S_R(u)=R^2S_1(u/R),\quad
+ \widehat S_R(k)=R^4\widehat S_1(Rk),\\[3pt]
+|\widehat S_1(k)|\le C(1+|k|)^{-5/2}.
+\end{gathered}\tag{16}
 ```
 
-$`J`$ 的几何结论见 [BL 引理 6.4 (6.7)–(6.8)、附录 B.7](https://arxiv.org/pdf/2611.17174#page=38)。亦可写 $`J_1=1_{B_1}*\log^+|\cdot|-a(r)\log r`$，$`a(r)`$ 为移出圆盘的面积，$`a'(r)=\sqrt{4-r^2}`$ 于 $`0<r<2`$。第一项的 Laplacian 有界，第二项的 Laplacian 在零和二附近分别至多为 $`C(1+|\log r|)/r`$、$`C(2-r)^{-1/2}`$，无额外边界质量。用径向 Bessel 积分即得 (16)。卷积的两个因子各衰减至少 $`|k|^{-3/2}`$，这由盘指示的 Bessel 公式以及 $`\ell_1 1_{B_1}=\int_0^1 t1_{B_t}dt`$ 可见。
+For the geometry of $`J`$, see [BL, Lemma 6.4, (6.7)–(6.8) and Appendix B.7](https://arxiv.org/pdf/2611.17174#page=38). Alternatively, write $`J_1=1_{B_1}*\log^+|\cdot|-a(r)\log r`$, where $`a(r)`$ is the area displaced outside the disk and $`a'(r)=\sqrt{4-r^2}`$ for $`0<r<2`$. The Laplacian of the first term is bounded. Near zero and two the Laplacian of the second term is bounded by $`C(1+|\log r|)/r`$ and $`C(2-r)^{-1/2}`$, respectively, with no additional boundary mass. The radial Bessel integral then gives (16). Both factors of the convolution decay at least as fast as $`|k|^{-3/2}`$ in Fourier space, by the Bessel formula for the disk indicator and the identity $`\ell_1 1_{B_1}=\int_0^1 t1_{B_t}dt`$.
 
-**两个核在实空间均非负。** 令 $`r=|u|`$，$`\rho=|x|`$，半径取一。
+**Both kernels are nonnegative in real space.** Put $`r=|u|`$ and $`\rho=|x|`$ and take the disk radius to be one.
 
-- $`0<r<1`$ 时，跨界被积函数 非负。固定 $`\rho`$，被移出的角度占比随 $`\rho`$ 增大，因为移出条件为 $`\cos\phi>(1-r^2-\rho^2)/(2r\rho)`$。$`\ell_1-1/4`$ 径向递减且整盘均值零，故移出部分的积分非正，保留部分非负。
-- $`1\le r<2`$ 时，对完整圆盘用调和均值，$`J_1`$ 等于两盘交集上 $`\log(r/|x+u|)`$ 的积分。作镜像 $`x\mapsto-u-x`$，$`K_1`$ 等于交集上 $`\log(r/\rho)+1/4-\rho^2/2`$ 的积分。若 $`r\ge e^{1/4}`$ 则逐点非负。其余情形用 $`-\log\rho\ge(1-\rho^2)/2`$。沿与交集相交的射线，半径范围 $`[a,b]`$ 满足 $`b\le1`$、$`a^2\le r^2-1`$，后者由未截断两根乘积得到。按面积元 $`\rho\,d\rho`$ 计算的 $`\rho^2`$ 均值为 $`(a^2+b^2)/2\le r^2/2`$。该射线上被积函数的均值至少为 $`\log r+3/4-r^2/2\ge1-\sqrt e/2>0`$。
-- $`r\ge2`$ 或 $`r=0`$ 时两核均为零。
+- For $`0<r<1`$ the integrand across the boundary is nonnegative. On a circle of fixed radius $`\rho`$, the angular fraction displaced outside the disk increases with $`\rho`$, since the condition for leaving the disk is $`\cos\phi>(1-r^2-\rho^2)/(2r\rho)`$. The function $`\ell_1-1/4`$ decreases radially and has zero mean over the disk. Its integral over the displaced part is therefore nonpositive, and its integral over the retained part is nonnegative.
+- For $`1\le r<2`$, the harmonic mean-value property on the full disk expresses $`J_1`$ as the integral of $`\log(r/|x+u|)`$ over the intersection of the two disks. After the reflection $`x\mapsto-u-x`$, the kernel $`K_1`$ is the integral of $`\log(r/\rho)+1/4-\rho^2/2`$ over this intersection. For $`r\ge e^{1/4}`$ it is pointwise nonnegative. In the remaining case use $`-\log\rho\ge(1-\rho^2)/2`$. On any ray meeting the intersection, the radial interval $`[a,b]`$ satisfies $`b\le1`$ and $`a^2\le r^2-1`$. The latter follows from the product of the two roots before truncation. With area element $`\rho\,d\rho`$, the average of $`\rho^2`$ is $`(a^2+b^2)/2\le r^2/2`$. Thus the average of the integrand on this ray is at least $`\log r+3/4-r^2/2\ge1-\sqrt e/2>0`$.
+- For $`r\ge2`$ or $`r=0`$ both kernels vanish.
 
-特别地，$`J_1`$ 非零且实空间积分为正。此处不要求傅里叶变换非负。
+In particular, $`J_1`$ is nonzero and has positive integral in real space. We do not require nonnegativity of its Fourier transform.
 
-## 5　先控制计数方差，再选出相对熵小的半径
+## 5. Count variance and radii of small relative entropy
 
-### 5.1　半径的高斯平均
+### 5.1. Gaussian averaging over radii
 
-分别取 $`S=J,K`$，记 $`j_S(|k|)=\widehat S_1(k)`$ 和 $`I_S(R)=R^4\int j_S(R|k|)\,d\mu(k)`$。对每个 $`T\ge1`$，
+For each of $`S=J,K`$, set $`j_S(|k|)=\widehat S_1(k)`$ and $`I_S(R)=R^4\int j_S(R|k|)\,d\mu(k)`$. For every $`T\ge1`$,
 
 ```math
  \int_1^\infty e^{-R^2/T^2}\,\frac{I_S(R)}{R^3}\,dR\ge-C .
  \tag{17}
 ```
 
-先切走 $`|k|>1`$。该部分的绝对值由 $`C\int_1^\infty R^{-3/2}dR\int_{|k|>1}|k|^{-5/2}d\mu`$ 控制。仅在低频补入 $`0<R<1`$，代价至多 $`C\mu(B_1)`$。固定 $`T`$ 后低频积分绝对收敛。由径向性将 $`R\,dR`$ 补成二维面积元除以 $`2\pi`$，高斯变换给
+First separate the contribution of $`|k|>1`$. Its absolute value is bounded by $`C\int_1^\infty R^{-3/2}dR\int_{|k|>1}|k|^{-5/2}d\mu`$. For the low frequencies alone, extend the integral to include $`0<R<1`$ at a cost of at most $`C\mu(B_1)`$. At fixed $`T`$ the low-frequency integral converges absolutely. By radial symmetry we can complete $`R\,dR`$ to the two-dimensional area element divided by $`2\pi`$. The Gaussian transform gives
 
 ```math
  \int_0^\infty R e^{-R^2/T^2}j_S(R|k|)\,dR
@@ -247,43 +259,44 @@ $`J`$ 的几何结论见 [BL 引理 6.4 (6.7)–(6.8)、附录 B.7](https://arxi
  \tag{18}
 ```
 
-这证明 (17)，且不要求 $`\mu`$ 径向。若在分离高频前就补到零，单位格质量界不足以保证绝对可积。
+This proves (17) without requiring $`\mu`$ to be radial. Had we extended the radius integral down to zero before separating the high frequencies, the unit-cell mass bound would not have sufficed for absolute integrability.
 
-对 $`J`$，左侧 (17) 由 (11) 逐半径非正，而在 (18) 的 $`|k|\le1/T`$ 区间右侧至少为 $`cT^2`$。因此 $`0\ge cT^2\mu(B_{1/T})-C`$，从而
+For $`J`$ the integrand on the left of (17) is nonpositive at every radius by (11), while in the range $`|k|\le1/T`$ the right-hand side of (18) is at least $`cT^2`$. Thus $`0\ge cT^2\mu(B_{1/T})-C`$, which gives
 
 ```math
  \mu(B_s)\le Cs^2\quad(0<s\le1),\qquad \mathbb E d^2\le C R^2\quad(R\ge1).
  \tag{19}
 ```
 
-第二式用 $`|\widehat{1_B}|^2\le C\min(R^4,R|k|^{-3})`$。在 $`|k|\le1/R`$ 取第一项，其外倍增壳取第二项，逐壳贡献至多 $`CR^2 2^{-j}`$，高频用单位格界。这一步仍允许面积级方差。
+For the second estimate use $`|\widehat{1_B}|^2\le C\min(R^4,R|k|^{-3})`$. Take the first bound on $`|k|\le1/R`$ and the second on the surrounding dyadic shells. Each shell contributes at most $`CR^2 2^{-j}`$, and the unit-cell bound handles the high frequencies. This step still allows the variance to grow proportionally to area.
 
-### 5.2　任意固定逆温的中性盘引理
+### 5.2. A neutral-disk lemma at any fixed inverse temperature
 
-这里采用中性盘比较，将证明列出以说明没有整数幂限制。令 $`u_i=x_i/R`$，$`S_n=\sum_i|u_i|^2`$。忽略与位置无关的因子，$`G_{R,n}`$ 缩到单位盘后为
+We give the proof of the neutral-disk comparison to make clear that no integer-power restriction is needed. Set $`u_i=x_i/R`$ and $`S_n=\sum_i|u_i|^2`$. Up to position-independent factors, rescaling $`G_{R,n}`$ to the unit disk gives
 
 ```math
- G_n(du)=Z_{\rm hard}^{-1}\,1_{\max |u_i|\le1}
- \prod_{i<j}|u_i-u_j|^\beta e^{-\beta n S_n/2}\,d^{2n}u,\qquad
- L=n/4-S_n/2 .
- \tag{20}
+\begin{gathered}
+G_n(du)=Z_{\rm hard}^{-1}\,1_{\max |u_i|\le1}
+ \prod_{i<j}|u_i-u_j|^\beta e^{-\beta n S_n/2}\,d^{2n}u,\\[3pt]
+L=n/4-S_n/2 .
+\end{gathered}\tag{20}
 ```
 
-去掉指示函数的归一化律记为 $`G_n^0`$。对应外势 $`|u|^2`$ 及盘外为无穷的同一势具有相同平衡测度，即单位盘面积概率。二者均符合 [LS §2.1 的 (H1)–(H5)](https://arxiv.org/pdf/1502.02970#page=10)，包括下半连续性、支撑上常密度以及光滑边界的零指数。由[推论 1.1 (1.9)、(1.11)](https://arxiv.org/pdf/1502.02970#page=5)，两配分函数的对数中所有 $`n^2,n\log n,n`$ 项相消，含支撑面积项。因此
+Denote the normalized law obtained by removing the indicator by $`G_n^0`$. The corresponding external potential $`|u|^2`$ and its hard-wall counterpart, equal to infinity outside the disk, have the same equilibrium measure, the uniform probability measure on the unit disk. Both satisfy [LS §2.1, (H1)–(H5)](https://arxiv.org/pdf/1502.02970#page=10), including lower semicontinuity, constant density on the support and exponent zero at the smooth boundary. By [Corollary 1.1, (1.9) and (1.11)](https://arxiv.org/pdf/1502.02970#page=5), all terms of orders $`n^2,n\log n,n`$ cancel in the difference of the two log partition functions, including the term involving the area of the support. Hence
 
 ```math
  a_n=\operatorname{Ent}(G_n\mid G_n^0)
  =-\log G_n^0\{\max |u_i|\le1\}=o(n).
 ```
 
-由齐次伸缩，$`b_n=\beta n/2`$，$`k_n=n+\beta n(n-1)/4`$，
+By homogeneity under rescaling, with $`b_n=\beta n/2`$ and $`k_n=n+\beta n(n-1)/4`$ we have
 
 ```math
  G_n^0(e^{sS_n})=(1-s/b_n)^{-k_n},\qquad
  G_n^0(S_n)=n/2+2/\beta-1/2 .
 ```
 
-中心化对数母函数在 $`|s|\le b_n/2`$ 内至多 $`C_\beta s^2`$，因 $`k_n/b_n^2=O_\beta(1)`$。两种符号的熵变分界给 $`|G_n(S_n)-G_n^0(S_n)|\le a_n/s+C_\beta s`$。取 $`s=\sqrt{1+a_n}`$，大 $`n`$ 时落在允许范围，故
+The centered log moment generating function on $`|s|\le b_n/2`$ is bounded above by $`C_\beta s^2`$ because $`k_n/b_n^2=O_\beta(1)`$. The entropy variational inequality applied with both signs gives $`|G_n(S_n)-G_n^0(S_n)|\le a_n/s+C_\beta s`$. Choose $`s=\sqrt{1+a_n}`$, which lies in the admissible range for large $`n`$. It follows that
 
 ```math
  |G_n(L)|=o_\beta(\sqrt n),\qquad
@@ -291,18 +304,18 @@ $`J`$ 的几何结论见 [BL 引理 6.4 (6.7)–(6.8)、附录 B.7](https://arxi
  \tag{21}
 ```
 
-空盘取零。第二式利用任意 $`\varepsilon>0`$ 下的 $`|G_n(L)|^2\le\varepsilon^2 n+C_{\beta,\varepsilon}`$、$`\mathbb E n=A`$、(19) 和 Cauchy。特别地，点数 $`n`$ 与 $`d`$ 不需独立。
+Use zero for the empty disk. The second estimate follows for any $`\varepsilon>0`$ from $`|G_n(L)|^2\le\varepsilon^2 n+C_{\beta,\varepsilon}`$, $`\mathbb E n=A`$, (19) and Cauchy–Schwarz. In particular the count $`n`$ and the discrepancy $`d`$ need not be independent.
 
-### 5.3　只用熵的下极限
+### 5.3. Only the lower limit of the entropy density is needed
 
-将 (21) 代入 (14)，对 $`K`$ 应用 (17)，
+Insert (21) into (14) and apply (17) with $`K`$ to obtain
 
 ```math
  0\le\int_1^\infty e^{-R^2/T^2}\frac{\mathcal H_R}{R^3}\,dR
  \le O_\beta(1)+o(\log T).
 ```
 
-这是因为 $`\int_1^\infty e^{-R^2/T^2}dR/R=\log T+O(1)`$，而 (21) 第二项除以 $`R^2`$ 后趋零。在 $`[1,T]`$ 上高斯权至少为 $`e^{-1}`$，所以
+Indeed, $`\int_1^\infty e^{-R^2/T^2}dR/R=\log T+O(1)`$ and the second quantity in (21) divided by $`R^2`$ tends to zero. On $`[1,T]`$ the Gaussian weight is at least $`e^{-1}`$, so
 
 ```math
  \frac1{\log T}\int_1^T\frac{\mathcal H_R}{R^2}\,\frac{dR}{R}\longrightarrow0,\qquad
@@ -310,24 +323,24 @@ $`J`$ 的几何结论见 [BL 引理 6.4 (6.7)–(6.8)、附录 B.7](https://arxi
  \tag{22}
 ```
 
-如只需选择半径，可对 (14) 的非负右端作同样处理。它由计数混合和连续谱核积分组成。$`\mathcal H_R`$ 本身的可测性也可由将两律拉回单位盘后取可数生成分割的相对熵上确界得到。以下只沿 (22) 给出的一列确定半径取极限。
+To select radii alone, one can apply the same argument to the nonnegative right-hand side of (14). It consists of a mixture over counts and an integral of a continuous kernel against the spectral measure. Measurability of $`\mathcal H_R`$ itself also follows by pulling both laws back to the unit disk and taking the supremum of the relative entropies over a countable generating family of partitions. In the next step we take limits only along a deterministic sequence of radii supplied by (22).
 
-## 6　从小熵盘到整个过程
+## 6. From disks of small entropy to the entire process
 
-### 6.1　为什么不要求遍历性
+### 6.1. Why ergodicity is unnecessary
 
-令 $`\mathcal M_\beta`$ 为 (3) 的平稳单位强度极小态集。对面积一、密度一的宏观圆盘，LS 的标记经验场记录每个宏观位置及其附近按 $`\sqrt n`$ 放大的局部点配置。由 [LS 定理 1](https://arxiv.org/pdf/1502.02970#page=4)、§§2.7–2.8 和引理 3.2，有限速率纤维平稳且几乎处处强度一，速率为各纤维自由能超出最小值部分的积分。因此零速率要求几乎处处纤维属于 $`\mathcal M_\beta`$。常纤维律构成闭类，良速率零集紧，给出 $`\mathcal M_\beta`$ 的紧性。电能按配置能量取期望，比熵对有限混合仿射，故该集凸。
+Let $`\mathcal M_\beta`$ be the set of stationary unit-intensity minimizers of (3). For a macroscopic disk of area one and density one, the tagged empirical field of LS records each macroscopic position together with the nearby point configuration magnified by $`\sqrt n`$. By [LS, Theorem 1](https://arxiv.org/pdf/1502.02970#page=4), §§2.7–2.8 and Lemma 3.2, at finite rate the fiber laws are stationary with intensity one almost everywhere. The rate is the integral of the excess of each fiber's free energy over the minimum. A zero rate therefore requires almost every fiber law to lie in $`\mathcal M_\beta`$. Laws with constant fibers form a closed class, and the zero set of the good rate function is compact. This gives compactness of $`\mathcal M_\beta`$. The electric energy is the expectation of a configuration energy, and specific entropy is affine under finite mixtures. Thus the set is convex.
 
-对任意有限列光滑非负紧支 $`f_j`$，令 $`F_j(X)=e^{-X(f_j)}`$，记
+For a finite family of smooth nonnegative compactly supported functions $`f_j`$, let $`F_j(X)=e^{-X(f_j)}`$ and define
 
 ```math
  \mathcal V=\{(P'F_j)_j:P'\in\mathcal M_\beta\},\qquad
  U_{R,j}(X)=A^{-1}\int_B F_j(X_B-x)\,dx ,
 ```
 
-其中 $`X_B-x`$ 表示把盘内点整体平移 $`-x`$。$`\mathcal V`$ 紧凸，零速率标记律的去标签测试向量属于 $`\mathcal V`$。
+Here $`X_B-x`$ translates all the points of the disk by $`-x`$. The set $`\mathcal V`$ is compact and convex, and the vector of untagged test expectations of any zero-rate tagged law lies in $`\mathcal V`$.
 
-在 $`G_{R,n}`$ 下同时按 $`\lambda=\sqrt{n/A}`$ 伸缩坐标与盘，得到面积 $`n`$ 的中性盘，背景密度一。对数势的加法常数随固定点数归入归一化。该盘再按宏观面积一书写，外势为盘内 $`\pi|u|^2`$、盘外无穷，故可应用 LS 定理 1。令 $`\mathcal D_\lambda`$ 表示缩放。固定 $`\eta>0`$，良速率和闭集上界给出充分大 $`n`$ 时
+Under $`G_{R,n}`$, rescale both coordinates and disk by $`\lambda=\sqrt{n/A}`$. This gives a neutral disk of area $`n`$ with background density one. At fixed count the additive constant in the logarithmic potential is absorbed in the normalization. Rewriting this disk at macroscopic area one gives external potential $`\pi|u|^2`$ inside the disk and infinity outside. LS Theorem 1 therefore applies. Write $`\mathcal D_\lambda`$ for the dilation. Fix $`\eta>0`$. The good rate function and the closed-set upper bound give, for all sufficiently large $`n`$,
 
 ```math
  G_{R,n}\{\operatorname{dist}(U_{\lambda R}(\mathcal D_\lambda X),\mathcal V)\ge\eta\}
@@ -335,20 +348,20 @@ $`J`$ 的几何结论见 [BL 引理 6.4 (6.7)–(6.8)、附录 B.7](https://arxi
  \tag{23}
 ```
 
-这里是对空间平均的断言。缩放前后的差逐粒积分后至多 $`C_j(n/A)|\lambda-1|`$，因为 $`\int|f_j(\lambda z)-f_j(z)|dz\le C_j|\lambda-1|`$ 于 $`\lambda`$ 接近一时成立。于是点数带 $`\mathcal D=\{|n-A|\le A^{3/4}\}`$ 内差一致为 $`o(1)`$。
+This is a statement about spatial averages. Integrating particle by particle bounds the change under dilation by $`C_j(n/A)|\lambda-1|`$, since $`\int|f_j(\lambda z)-f_j(z)|dz\le C_j|\lambda-1|`$ when $`\lambda`$ is near one. Thus on the count window $`\mathcal D=\{|n-A|\le A^{3/4}\}`$ the difference is uniformly $`o(1)`$.
 
-把点数带纳入坏事件 $`E_R=\mathcal D\cap\{\operatorname{dist}(U_R,\mathcal V)\ge2\eta\}`$。按点数混合后 $`Q_R(E_R)\le e^{-c'_\eta A}`$，二值熵收缩给
+Include the count window in the bad event $`E_R=\mathcal D\cap\{\operatorname{dist}(U_R,\mathcal V)\ge2\eta\}`$. Mixing over the count gives $`Q_R(E_R)\le e^{-c'_\eta A}`$. Contraction of relative entropy to a binary event yields
 
 ```math
  P(E_R)\le\frac{\mathcal H_R+\log2}{c'_\eta A}\longrightarrow0
  \tag{24}
 ```
 
-于 (22) 的半径列。(19) 同时给 $`P(\mathcal D^c)\to0`$。测试有界且到凸集的距离为凸函数，所以 $`\operatorname{dist}(\mathbb E_P U_R,\mathcal V)\to0`$。平稳性给 $`\mathbb E_P U_{R,j}=P F_j+O_j(R^{-1})`$，误差只来自固定宽度的边带。令 $`\eta\to0`$，即得 $`(P F_j)_j\in\mathcal V`$。对可数决定律的 Laplace 测试族逐次取前若干项，由紧性和有限交性质得到同一极小态与 $`P`$ 的全部测试相同。这证明 (3)，没有把某一指定中心当成典型标签。
+along the sequence of radii from (22). Equation (19) also gives $`P(\mathcal D^c)\to0`$. Boundedness of the tests and convexity of the distance to a convex set imply $`\operatorname{dist}(\mathbb E_P U_R,\mathcal V)\to0`$. Stationarity gives $`\mathbb E_P U_{R,j}=P F_j+O_j(R^{-1})`$, where the error comes only from a boundary strip of fixed width. Letting $`\eta\to0`$ yields $`(P F_j)_j\in\mathcal V`$. Apply this argument to successive initial segments of a countable family of Laplace tests determining the law. Compactness and the finite intersection property yield a single minimizer agreeing with $`P`$ on every test. This proves (3) without treating any prescribed center as a typical tag.
 
-### 6.2　回到每个观察半径
+### 6.2. Returning to all observation radii
 
-[Huesmann–Leblé，2404.18588，第 4 页及 §1.4](https://arxiv.org/pdf/2404.18588#page=4) 指出 LS 极小态具有有限重整化电能，从而在固定正则尺度有相容的平稳电场满足有限二阶矩。由其[命题 4.8](https://arxiv.org/pdf/2404.18588#page=38)及[定义 4.3、引理 4.4](https://arxiv.org/pdf/2404.18588#page=36)，
+As observed by [Huesmann and Leblé, 2404.18588, p. 4 and §1.4](https://arxiv.org/pdf/2404.18588#page=4), LS minimizers have finite renormalized electric energy. Thus at a fixed regularization scale there is a compatible stationary electric field with finite second moment. Their [Proposition 4.8](https://arxiv.org/pdf/2404.18588#page=38) and [Definition 4.3 and Lemma 4.4](https://arxiv.org/pdf/2404.18588#page=36) give
 
 ```math
  \int_{|k|\le1}|k|^{-2}d\mu(k)<\infty,\qquad
@@ -356,17 +369,17 @@ $`J`$ 的几何结论见 [BL 引理 6.4 (6.7)–(6.8)、附录 B.7](https://arxi
  \tag{25}
 ```
 
-(19) 单独不足以给 (25)。此处使用的是已证极小性。
+Equation (19) alone does not imply (25). Here we use the minimization property just proved.
 
-对有连续谱密度的流体，写 $`d\mu(k)=S(k)d^2k/(2\pi)^2`$，$`\overline S(q)`$ 为等半径圆上的角平均。则 (25) 要求
+For a fluid with continuous spectral density, write $`d\mu(k)=S(k)d^2k/(2\pi)^2`$ and let $`\overline S(q)`$ be the angular average on a circle of fixed radius. Equation (25) requires
 
 ```math
  \int_0^1 \overline S(q)\,\frac{dq}{q}<\infty .
 ```
 
-因此，哪怕 $`\overline S(q)`$ 趋于零，若在所有充分小的波数下仍有 $`\overline S(q)\ge c/\log(1/q)`$、$`c>0`$，也排除了该条件平衡。对只有计数数据的情形，若 $`\operatorname{Var}X(B_R)/R^2`$ 在所有充分大的倍增半径都不低于 $`c/\log R`$，同样违反 (25)。两条都是渐近检验，单个有限波数或有限视野无法作此判断。这里使用完整位置密度的静态结构因子，包含粒子自点，未扣除朗道轨道形状因子。
+Thus even if $`\overline S(q)`$ tends to zero, a lower bound $`\overline S(q)\ge c/\log(1/q)`$ with $`c>0`$ at all sufficiently small wave numbers rules out this conditional equilibrium. When only counts are available, a lower bound on $`\operatorname{Var}X(B_R)/R^2`$ of $`c/\log R`$ at all sufficiently large dyadic radii likewise contradicts (25). Both tests are asymptotic. A single finite wave number or field of view cannot settle either test. The static structure factor here is for the full position density, including the particle self-term, with the Landau-orbit form factor left in place.
 
-令 $`f(t)`$ 分别为 $`|\widehat{1_{B_1}}|^2,|\widehat J_1|,|\widehat K_1|`$ 的径向函数。三者均不超过 $`C(1+t)^{-5/2}`$，故
+Let $`f(t)`$ successively denote the radial profiles of $`|\widehat{1_{B_1}}|^2,|\widehat J_1|,|\widehat K_1|`$. All three are bounded by $`C(1+t)^{-5/2}`$, so
 
 ```math
  R^2f(R|k|)+\int_1^\infty s f(s|k|)\,ds
@@ -374,26 +387,27 @@ $`J`$ 的几何结论见 [BL 引理 6.4 (6.7)–(6.8)、附录 B.7](https://arxi
  \qquad R\ge1 .
 ```
 
-右侧对 $`\mu`$ 可积，左侧第一项在各非零频率趋零。支配收敛与 Tonelli 给
+The right-hand side is integrable against $`\mu`$, and the first term on the left tends to zero at each nonzero frequency. Dominated convergence and Tonelli's theorem give
 
 ```math
- M(R)=\operatorname{Var}X(B_R)+|\mathbb E Y|+|I_K(R)|,\qquad
- M(R)=o(R^2),\qquad \int_1^\infty M(R)\frac{dR}{R^3}<\infty .
- \tag{26}
+\begin{gathered}
+M(R)=\operatorname{Var}X(B_R)+|\mathbb E Y|+|I_K(R)|,\\[3pt]
+M(R)=o(R^2),\qquad \int_1^\infty M(R)\frac{dR}{R^3}<\infty .
+\end{gathered}\tag{26}
 ```
 
-代回 (14)、(21) 得 (4)。这一步避开了由对数平均直接推逐点极限的漏洞。即使在对数半径上有一致连续性，越来越稀疏的等高峰也能使平均趋零。
+Substitution into (14) and (21) proves (4). This step avoids an unjustified passage from a logarithmic average to a pointwise limit. Even a uniformly continuous function of the logarithmic radius can have peaks of constant height separated by increasing gaps while its average tends to zero.
 
-## 7　哪些温度可以判定唯一
+## 7. The range of inverse temperatures with uniqueness
 
-**外部结果给出的高温结论。** [BL 定理 2(i)、命题 1.1](https://arxiv.org/pdf/2611.17174#page=3) 的量词不同。前者给出 $`0<\beta\le2`$ 全部平稳单位强度极小态的唯一性，后者对各逆温处理良好 DLR 态的极小性。BL [§6.1](https://arxiv.org/pdf/2611.17174#page=35) 的电能为 LS 规范的一半，正合 (3)。本文由 (3) 接定理 2(i)，并用其[命题 2.4](https://arxiv.org/pdf/2611.17174#page=13) 和 [Leblé 定理 0](https://arxiv.org/pdf/2410.04958#page=3) 取得中心极限的 DLR 存在性。这里从一开始便在定理 0 中选取式 (2) 的同一组非负光滑二进分片，满足该文 §2.1 的环带支撑和零至三阶导数界，不交换截断约定。由此在 (2) 的平稳单位强度类中，$`0<\beta\le2`$ 只有 $`\mathrm{Gin}_\beta`$。无须对未知过程另设良好性。BL [§7.4](https://arxiv.org/pdf/2611.17174#page=44) 用旋转平均相同及参照过程在平稳律中的极端性去掉旋转平均，单靠平移和旋转对称性无法得到这一点。
+**High-temperature consequence of the known minimizer theorem.** [BL, Theorem 2(i) and Proposition 1.1](https://arxiv.org/pdf/2611.17174#page=3) have different quantifiers. The former establishes uniqueness among all stationary minimizers of unit intensity for $`0<\beta\le2`$. The latter proves minimization for good DLR states at each inverse temperature. The electric energy in [BL §6.1](https://arxiv.org/pdf/2611.17174#page=35) is half that in the LS normalization, in agreement with (3). We apply Theorem 2(i) after (3), and obtain existence of a DLR state from the limit at the center using [BL, Proposition 2.4](https://arxiv.org/pdf/2611.17174#page=13) and [Leblé, Theorem 0](https://arxiv.org/pdf/2410.04958#page=3). From the outset we choose in Theorem 0 the same nonnegative smooth dyadic partition as in (2), with the annular support and derivative bounds of orders zero through three in §2.1 of that work. The cutoff convention is unchanged. In the class of stationary unit-intensity states satisfying (2), for $`0<\beta\le2`$ the only law is therefore $`\mathrm{Gin}_\beta`$. No extra goodness assumption on the unknown process is needed. [BL §7.4](https://arxiv.org/pdf/2611.17174#page=44) removes the rotational averaging using equality of the rotational averages and extremality of the reference process among stationary laws. Translation and rotation symmetry alone do not imply this step.
 
-## 补充文献
+## Additional references
 
-以下三篇笔记出自 Jacob Damböck 的 *Large disk fluctuations of the two-dimensional Coulomb gas*，均采用版本 `33325dd3bd8f244466cfcf75e850c1982796b1cf`。
+The following three notes are from Jacob Damböck's *Large disk fluctuations of the two-dimensional Coulomb gas*, all at revision `33325dd3bd8f244466cfcf75e850c1982796b1cf`.
 
-〔1〕A variational argument for arbitrary bulk centers，`uniqueness.md`。
+[1] A variational argument for arbitrary bulk centers, `uniqueness.md`.
 
-〔2〕The unaveraged bulk limit minimizes free energy at all temperatures，`minimize.md`。
+[2] The unaveraged bulk limit minimizes free energy at all temperatures, `minimize.md`.
 
-〔3〕Uniqueness for a right neighborhood of two，`unique-two.md`。
+[3] Uniqueness for a right neighborhood of two, `unique-two.md`.
